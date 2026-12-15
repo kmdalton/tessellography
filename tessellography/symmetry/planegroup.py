@@ -4,6 +4,7 @@ Plane groups and lookup functions, modelled on ``gemmi.SpaceGroup``.
 import numpy as np
 from .op import Op
 from .groupops import GroupOps
+from .elements import rotation_points, reflection_lines
 from .tables import PLANE_GROUPS, ALIASES, LATTICE_CONSTRAINTS
 
 
@@ -149,8 +150,17 @@ class PlaneGroup:
             return False
         return True
 
-    # --- ASU convenience -------------------------------------------------
+    # --- geometry --------------------------------------------------------
+    def rotation_points(self):
+        """All rotation points in one unit cell as :class:`RotationPoint` objects."""
+        return rotation_points(self.operations())
+
+    def reflection_lines(self):
+        """The distinct mirror and glide lines as :class:`ReflectionLine` objects."""
+        return reflection_lines(self.operations())
+
     def wyckoff_positions(self):
+        """The :class:`WyckoffPosition` list in ITA order, general position first."""
         from .wyckoff import wyckoff_positions
         return wyckoff_positions(self)
 

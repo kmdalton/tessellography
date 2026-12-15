@@ -8,3 +8,5 @@ from .planegroup import (
     planegroup_table,
 )
 from .asu import ReciprocalAsu
+from .elements import RotationPoint, ReflectionLine
+from .wyckoff import WyckoffPosition
