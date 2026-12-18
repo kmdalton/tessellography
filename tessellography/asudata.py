@@ -83,15 +83,31 @@ class ComplexAsuData:
             size = [max(n, int(np.ceil(sample_rate * h / dmin))) for n, h in zip(size, heights)]
         return _symmetry_compatible_size(size, self.planegroup)
 
+    def _expand(self, friedel=True):
+        """Every symmetry mate (and Friedel mate), duplicates included."""
+        ops = self.planegroup.operations()
+        equiv = ops.apply_to_hk(self.miller_array)                    # (o, n, 2)
+        Fe = self.value_array[None] * np.exp(1j * ops.phase_shifts(self.miller_array))
+        if friedel:
+            equiv, Fe = np.concatenate((equiv, -equiv)), np.concatenate((Fe, np.conj(Fe)))
+        return equiv.reshape(-1, 2), Fe.reshape(-1)
+
+    def expand_to_p1(self, friedel=True):
+        """
+        A P1 copy holding every symmetry-equivalent reflection, and with
+        ``friedel`` every Friedel mate, each index once.
+        """
+        hk, F = self._expand(friedel)
+        _, first = np.unique(hk, axis=0, return_index=True)
+        out = ComplexAsuData(self.unit_cell, "p1", hk[first], F[first])
+        out.ensure_sorted()
+        return out
+
     def get_f_phi_on_grid(self, size):
         """Expand by symmetry and Friedel's law onto a :class:`ReciprocalComplexGrid`."""
         from .grid import ReciprocalComplexGrid
         nu, nv = size
-        ops = self.planegroup.operations()
-        equiv = ops.apply_to_hk(self.miller_array)                    # (o, n, 2)
-        Fe = self.value_array[None] * np.exp(1j * ops.phase_shifts(self.miller_array))
-        all_hk = np.concatenate((equiv, -equiv)).reshape(-1, 2)
-        all_F = np.concatenate((Fe, np.conj(Fe))).reshape(-1)
+        all_hk, all_F = self._expand()
         if np.any(2 * np.abs(all_hk) >= [nu, nv]):
             raise ValueError(f"Grid {size} is too small for these reflections")
         grid = ReciprocalComplexGrid(np.zeros((nu, nv), complex), self.unit_cell, self.planegroup)
