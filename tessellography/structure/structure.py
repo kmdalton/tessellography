@@ -142,7 +142,8 @@ class Structure:
             ``"pca"`` projects onto the best-fit plane (no extra dependencies).
             ``"mds"`` uses metric multidimensional scaling, which better
             preserves bond lengths; it requires scikit-learn.
-        Remaining keyword arguments go to :meth:`from_cartesian`.
+        **kwargs
+            Passed to :meth:`from_cartesian`.
         """
         from .io import read_pdb_xyz, flatten
         xyz, elements = read_pdb_xyz(pdb_file, heavy=heavy)

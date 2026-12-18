@@ -1,0 +1,5 @@
+_build/
+generated/
+jupyter_execute/
+tutorials/2d_fft.ipynb
+tutorials/serotonin.pdb

@@ -57,7 +57,8 @@ class RotationPoint:
 @dataclass(frozen=True)
 class ReflectionLine:
     """
-    A mirror or glide line: the points with ``normal . x = offset``.
+    A mirror or glide line: all points with ``p x + q y = offset``, where
+    ``(p, q)`` is the ``normal``.
 
     The same line repeats at every integer step of ``offset``; the stored one
     lies in ``[0, 1)``.

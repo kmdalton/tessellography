@@ -21,10 +21,12 @@ dependencies = [
 pdb = ["scikit-learn"]
 widgets = ["ipywidgets", "ipympl"]
 dev = ["pytest", "pytest-cov", "gemmi", "hypothesis"]
+docs = ["sphinx", "furo", "myst-nb", "ipykernel"]
 
 [project.urls]
 "Bug Tracker" = "https://github.com/kmdalton/tessellography/issues"
 "Source Code" = "https://github.com/kmdalton/tessellography"
+"Documentation" = "https://kmdalton.github.io/tessellography"
 
 [tool.setuptools.dynamic]
 version = {file = "tessellography/VERSION"}
