@@ -1,0 +1,606 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>tessellography.plot - tessellography 0.0.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">tessellography 0.0.1</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">tessellography 0.0.1</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/2d_fft.html">A crystal in two dimensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../planegroups.html">The 17 plane groups</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.PlaneGroup.html">tessellography.PlaneGroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.GroupOps.html">tessellography.GroupOps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.Op.html">tessellography.Op</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.ReciprocalAsu.html">tessellography.ReciprocalAsu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.WyckoffPosition.html">tessellography.WyckoffPosition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.RotationPoint.html">tessellography.RotationPoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.ReflectionLine.html">tessellography.ReflectionLine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.find_planegroup_by_name.html">tessellography.find_planegroup_by_name</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.find_planegroup_by_number.html">tessellography.find_planegroup_by_number</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.find_planegroup_by_ops.html">tessellography.find_planegroup_by_ops</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.planegroup_table.html">tessellography.planegroup_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.UnitCell.html">tessellography.UnitCell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.Element.html">tessellography.Element</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.Site.html">tessellography.Site</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.Structure.html">tessellography.Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.read_structure.html">tessellography.read_structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.write_structure.html">tessellography.write_structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.StructureFactorCalculator.html">tessellography.StructureFactorCalculator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.DensityCalculator.html">tessellography.DensityCalculator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.ComplexAsuData.html">tessellography.ComplexAsuData</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.FloatGrid.html">tessellography.FloatGrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.ReciprocalComplexGrid.html">tessellography.ReciprocalComplexGrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.transform_f_phi_grid_to_map.html">tessellography.transform_f_phi_grid_to_map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.transform_map_to_f_phi.html">tessellography.transform_map_to_f_phi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.plot.plot_cell.html">tessellography.plot.plot_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.plot.plot_structure.html">tessellography.plot.plot_structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.plot.plot_symmetry_elements.html">tessellography.plot.plot_symmetry_elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.plot.plot_wyckoff_position.html">tessellography.plot.plot_wyckoff_position</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.plot.plot_map.html">tessellography.plot.plot_map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.plot.plot_wave.html">tessellography.plot.plot_wave</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.plot.wave.html">tessellography.plot.wave</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../generated/tessellography.plot.plot_diffraction.html">tessellography.plot.plot_diffraction</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Source code for tessellography.plot</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Matplotlib drawings for teaching: cells, structures, plane group diagrams,</span>
+<span class="sd">maps, single Fourier waves and diffraction patterns.</span>
+
+<span class="sd">Every function draws in Cartesian coordinates (Angstrom in real space,</span>
+<span class="sd">1/Angstrom in reciprocal space) on ``ax``, or on the current axes if none is</span>
+<span class="sd">given, and sets an equal aspect ratio. Functions that draw data return the</span>
+<span class="sd">artist, so it can be passed to ``plt.colorbar``; diagram functions return</span>
+<span class="sd">the axes.</span>
+
+<span class="sd">Ranges of cells are given as ``nx=(start, stop)`` like Python's ``range``:</span>
+<span class="sd">``(0, 1)`` is one cell and ``(-1, 2)`` a 3x3 block centred on it.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">FancyArrowPatch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.unitcell</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnitCell</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.symmetry</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlaneGroup</span>
+
+<span class="c1">#: CPK-like colours; elements missing here are drawn in :data:`DEFAULT_COLOR`.</span>
+<span class="n">ELEMENT_COLORS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"H"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">:</span> <span class="s2">"0.45"</span><span class="p">,</span> <span class="s2">"N"</span><span class="p">:</span> <span class="s2">"tab:blue"</span><span class="p">,</span> <span class="s2">"O"</span><span class="p">:</span> <span class="s2">"tab:red"</span><span class="p">,</span> <span class="s2">"F"</span><span class="p">:</span> <span class="s2">"limegreen"</span><span class="p">,</span>
+    <span class="s2">"Cl"</span><span class="p">:</span> <span class="s2">"limegreen"</span><span class="p">,</span> <span class="s2">"Br"</span><span class="p">:</span> <span class="s2">"darkred"</span><span class="p">,</span> <span class="s2">"I"</span><span class="p">:</span> <span class="s2">"darkviolet"</span><span class="p">,</span> <span class="s2">"S"</span><span class="p">:</span> <span class="s2">"gold"</span><span class="p">,</span>
+    <span class="s2">"P"</span><span class="p">:</span> <span class="s2">"darkorange"</span><span class="p">,</span> <span class="s2">"Fe"</span><span class="p">:</span> <span class="s2">"darkorange"</span><span class="p">,</span> <span class="s2">"Na"</span><span class="p">:</span> <span class="s2">"blueviolet"</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">:</span> <span class="s2">"blueviolet"</span><span class="p">,</span>
+    <span class="s2">"Ca"</span><span class="p">:</span> <span class="s2">"darkgreen"</span><span class="p">,</span> <span class="s2">"Mg"</span><span class="p">:</span> <span class="s2">"forestgreen"</span><span class="p">,</span> <span class="s2">"Zn"</span><span class="p">:</span> <span class="s2">"slategray"</span><span class="p">,</span> <span class="s2">"Cu"</span><span class="p">:</span> <span class="s2">"peru"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">DEFAULT_COLOR</span> <span class="o">=</span> <span class="s2">"hotpink"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+        <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_cell</span><span class="p">(</span><span class="n">cell</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">cell</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">UnitCell</span><span class="p">)</span> <span class="k">else</span> <span class="n">UnitCell</span><span class="p">(</span><span class="o">*</span><span class="n">cell</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_default_cell</span><span class="p">(</span><span class="n">planegroup</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A cell with unit edges that satisfies the plane group's lattice constraints."""</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"oblique"</span><span class="p">:</span> <span class="n">UnitCell</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">105.0</span><span class="p">),</span>
+        <span class="s2">"rectangular"</span><span class="p">:</span> <span class="n">UnitCell</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">),</span>
+        <span class="s2">"square"</span><span class="p">:</span> <span class="n">UnitCell</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">),</span>
+        <span class="s2">"hexagonal"</span><span class="p">:</span> <span class="n">UnitCell</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">120.0</span><span class="p">),</span>
+    <span class="p">}[</span><span class="n">planegroup</span><span class="o">.</span><span class="n">lattice</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_fractional_block</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">nv</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Fractional coordinates of a grid covering cells ``nx`` by ``ny``, both</span>
+<span class="sd">    edges included, and the grid indices they wrap onto.</span>
+<span class="sd">    """</span>
+    <span class="n">iu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nx</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">nu</span><span class="p">,</span> <span class="n">nx</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">nu</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">iv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">ny</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">nv</span><span class="p">,</span> <span class="n">ny</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">nv</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">U</span><span class="p">,</span> <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">iu</span><span class="p">,</span> <span class="n">iv</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">U</span> <span class="o">/</span> <span class="n">nu</span><span class="p">,</span> <span class="n">V</span> <span class="o">/</span> <span class="n">nv</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">U</span> <span class="o">%</span> <span class="n">nu</span><span class="p">,</span> <span class="n">V</span> <span class="o">%</span> <span class="n">nv</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_arrow</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""An arrow patch; unlike ``ax.annotate`` it is clipped, not dropped, at the axes edge."""</span>
+    <span class="c1"># add_artist, unlike add_patch, leaves the data limits alone</span>
+    <span class="k">return</span> <span class="n">ax</span><span class="o">.</span><span class="n">add_artist</span><span class="p">(</span><span class="n">FancyArrowPatch</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span> <span class="n">mutation_scale</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+                                         <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_contourf</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">fract</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">levels</span><span class="p">,</span> <span class="n">cmap</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="n">xy</span> <span class="o">=</span> <span class="n">cell</span><span class="o">.</span><span class="n">orthogonalize</span><span class="p">(</span><span class="n">fract</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span><span class="o">.</span><span class="n">contourf</span><span class="p">(</span><span class="n">xy</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xy</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">z</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tile_points</span><span class="p">(</span><span class="n">fract</span><span class="p">,</span> <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Lattice repeats of fractional points ``(n, 2)`` that fall inside the box, edges included."""</span>
+    <span class="n">fract</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">fract</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">shifts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nx</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">nx</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ny</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ny</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">(</span><span class="n">fract</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">shifts</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="p">((</span><span class="n">out</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">nx</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">tol</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">out</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">nx</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">tol</span><span class="p">)</span>
+            <span class="o">&amp;</span> <span class="p">(</span><span class="n">out</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">ny</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">tol</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">out</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">ny</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">tol</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">out</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fract</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="n">shifts</span><span class="p">))[</span><span class="n">keep</span><span class="p">]</span>
+
+
+<span class="c1"># --- real-space diagrams ---------------------------------------------------</span>
+
+<div class="viewcode-block" id="plot_cell">
+<a class="viewcode-back" href="../../generated/tessellography.plot.plot_cell.html#tessellography.plot.plot_cell">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_cell</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nx</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">ny</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+              <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Outline cells ``nx`` by ``ny``, with arrows for the ``a`` and ``b``</span>
+<span class="sd">    axes of the cell at the origin.</span>
+<span class="sd">    """</span>
+    <span class="n">cell</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">_as_cell</span><span class="p">(</span><span class="n">cell</span><span class="p">),</span> <span class="n">_get_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nx</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">nx</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">cell</span><span class="o">.</span><span class="n">orthogonalize</span><span class="p">([[</span><span class="n">i</span><span class="p">,</span> <span class="n">ny</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">ny</span><span class="p">[</span><span class="mi">1</span><span class="p">]]])</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                <span class="n">linestyle</span><span class="o">=</span><span class="n">linestyle</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="n">linewidth</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ny</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ny</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">cell</span><span class="o">.</span><span class="n">orthogonalize</span><span class="p">([[</span><span class="n">nx</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">j</span><span class="p">],</span> <span class="p">[</span><span class="n">nx</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">j</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                <span class="n">linestyle</span><span class="o">=</span><span class="n">linestyle</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="n">linewidth</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">axes</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">tip</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="s2">"ab"</span><span class="p">,</span> <span class="n">cell</span><span class="o">.</span><span class="n">orth</span><span class="o">.</span><span class="n">T</span><span class="p">):</span>
+            <span class="n">_arrow</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">tip</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">labels</span><span class="p">:</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="n">tip</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span>
+                            <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">fontstyle</span><span class="o">=</span><span class="s2">"italic"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">"large"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">autoscale_view</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">ax</span></div>
+
+
+
+<div class="viewcode-block" id="plot_structure">
+<a class="viewcode-back" href="../../generated/tessellography.plot.plot_structure.html#tessellography.plot.plot_structure">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_structure</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nx</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">ny</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">unit_cell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                   <span class="n">size</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Draw atoms as discs coloured by element.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    unit_cell : bool</span>
+<span class="sd">        Draw every symmetry copy in the cell (the default) or only the</span>
+<span class="sd">        asymmetric unit as listed in ``structure.sites``.</span>
+<span class="sd">    colors : dict, optional</span>
+<span class="sd">        Element symbol -&gt; colour, overriding :data:`ELEMENT_COLORS`.</span>
+<span class="sd">    Remaining keyword arguments go to ``ax.scatter``.</span>
+<span class="sd">    """</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">_get_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">ELEMENT_COLORS</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">colors</span> <span class="ow">or</span> <span class="p">{})}</span>
+    <span class="n">sites</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">get_all_unit_cell_sites</span><span class="p">()</span> <span class="k">if</span> <span class="n">unit_cell</span> <span class="k">else</span> <span class="n">structure</span><span class="o">.</span><span class="n">sites</span>
+    <span class="n">fract</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">fract</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sites</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">shifts</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">*</span><span class="n">nx</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">*</span><span class="n">ny</span><span class="p">)]</span>
+    <span class="n">fract</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">fract</span> <span class="o">+</span> <span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">shifts</span><span class="p">])</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="n">colors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">DEFAULT_COLOR</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sites</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">shifts</span><span class="p">)</span>
+    <span class="n">xy</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">orthogonalize</span><span class="p">(</span><span class="n">fract</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xy</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xy</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_lens</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""The ITA symbol for a 2-fold rotation point: two circular arcs."""</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+    <span class="n">right</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+    <span class="n">left</span> <span class="o">=</span> <span class="o">-</span><span class="n">right</span>
+    <span class="n">verts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">right</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">[:</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">verts</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="c1">#: Marker for each rotation order, following the ITA symbols.</span>
+<span class="n">ROTATION_MARKERS</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2</span><span class="p">:</span> <span class="n">_lens</span><span class="p">(),</span> <span class="mi">3</span><span class="p">:</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">4</span><span class="p">:</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">),</span> <span class="mi">6</span><span class="p">:</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)}</span>
+
+
+<div class="viewcode-block" id="plot_symmetry_elements">
+<a class="viewcode-back" href="../../generated/tessellography.plot.plot_symmetry_elements.html#tessellography.plot.plot_symmetry_elements">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_symmetry_elements</span><span class="p">(</span><span class="n">planegroup</span><span class="p">,</span> <span class="n">cell</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nx</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">ny</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                           <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">outline</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The plane group diagram of the International Tables: rotation points as</span>
+<span class="sd">    lenses, triangles, squares and hexagons, mirrors as solid lines and glide</span>
+<span class="sd">    lines as dashed ones.</span>
+
+<span class="sd">    ``cell`` defaults to a unit-edged cell of the right shape.</span>
+<span class="sd">    """</span>
+    <span class="n">pg</span> <span class="o">=</span> <span class="n">PlaneGroup</span><span class="p">(</span><span class="n">planegroup</span><span class="p">)</span>
+    <span class="n">cell</span> <span class="o">=</span> <span class="n">_default_cell</span><span class="p">(</span><span class="n">pg</span><span class="p">)</span> <span class="k">if</span> <span class="n">cell</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_as_cell</span><span class="p">(</span><span class="n">cell</span><span class="p">)</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">_get_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">outline</span><span class="p">:</span>
+        <span class="n">plot_cell</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.6"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">pg</span><span class="o">.</span><span class="n">reflection_lines</span><span class="p">():</span>
+        <span class="n">style</span> <span class="o">=</span> <span class="s2">"-"</span> <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">is_mirror</span> <span class="k">else</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">segments</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="n">nx</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="n">ny</span><span class="p">):</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">cell</span><span class="o">.</span><span class="n">orthogonalize</span><span class="p">(</span><span class="n">seg</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="n">style</span><span class="p">,</span>
+                    <span class="n">linewidth</span><span class="o">=</span><span class="n">linewidth</span><span class="p">,</span> <span class="n">solid_capstyle</span><span class="o">=</span><span class="s2">"butt"</span><span class="p">)</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">rotation_points</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">p</span><span class="o">.</span><span class="n">order</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">points</span><span class="p">}):</span>
+        <span class="n">fract</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">fract</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">points</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">order</span> <span class="o">==</span> <span class="n">order</span><span class="p">]</span>
+        <span class="n">xy</span> <span class="o">=</span> <span class="n">cell</span><span class="o">.</span><span class="n">orthogonalize</span><span class="p">(</span><span class="n">_tile_points</span><span class="p">(</span><span class="n">fract</span><span class="p">,</span> <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xy</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xy</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="n">ROTATION_MARKERS</span><span class="p">[</span><span class="n">order</span><span class="p">],</span>
+                <span class="n">markersize</span><span class="o">=</span><span class="n">markersize</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">autoscale_view</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">ax</span></div>
+
+
+
+<div class="viewcode-block" id="plot_wyckoff_position">
+<a class="viewcode-back" href="../../generated/tessellography.plot.plot_wyckoff_position.html#tessellography.plot.plot_wyckoff_position">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_wyckoff_position</span><span class="p">(</span><span class="n">wyckoff</span><span class="p">,</span> <span class="n">cell</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mf">0.137</span><span class="p">,</span> <span class="mf">0.291</span><span class="p">),</span> <span class="n">nx</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">ny</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                          <span class="n">color</span><span class="o">=</span><span class="s2">"tab:red"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mark the equivalent positions of a :class:`WyckoffPosition`, with free</span>
+<span class="sd">    coordinates taken from ``xy``.</span>
+<span class="sd">    """</span>
+    <span class="n">cell</span> <span class="o">=</span> <span class="n">_default_cell</span><span class="p">(</span><span class="n">wyckoff</span><span class="o">.</span><span class="n">planegroup</span><span class="p">)</span> <span class="k">if</span> <span class="n">cell</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_as_cell</span><span class="p">(</span><span class="n">cell</span><span class="p">)</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">_get_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">fract</span> <span class="o">=</span> <span class="n">_tile_points</span><span class="p">(</span><span class="n">wyckoff</span><span class="o">.</span><span class="n">positions</span><span class="p">(</span><span class="n">xy</span><span class="p">),</span> <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">pts</span> <span class="o">=</span> <span class="n">cell</span><span class="o">.</span><span class="n">orthogonalize</span><span class="p">(</span><span class="n">fract</span><span class="p">)</span>
+    <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"label"</span><span class="p">,</span> <span class="n">wyckoff</span><span class="o">.</span><span class="n">label</span> <span class="k">if</span> <span class="n">label</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">pts</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">pts</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --- maps -----------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="plot_map">
+<a class="viewcode-back" href="../../generated/tessellography.plot.plot_map.html#tessellography.plot.plot_map">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_map</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nx</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">ny</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">levels</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"cividis"</span><span class="p">,</span>
+             <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Filled contours of a :class:`FloatGrid` over cells ``nx`` by ``ny``.</span>
+
+<span class="sd">    With ``normalize`` the map is shown in units of its standard deviation</span>
+<span class="sd">    about the mean, as is usual for electron density. Remaining keyword</span>
+<span class="sd">    arguments go to ``ax.contourf``.</span>
+<span class="sd">    """</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">_get_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">normalize</span><span class="p">:</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">z</span> <span class="o">-</span> <span class="n">z</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">z</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+    <span class="n">fract</span><span class="p">,</span> <span class="p">(</span><span class="n">iu</span><span class="p">,</span> <span class="n">iv</span><span class="p">)</span> <span class="o">=</span> <span class="n">_fractional_block</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">nu</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">nv</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_contourf</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">unit_cell</span><span class="p">,</span> <span class="n">fract</span><span class="p">,</span> <span class="n">z</span><span class="p">[</span><span class="n">iu</span><span class="p">,</span> <span class="n">iv</span><span class="p">],</span> <span class="n">levels</span><span class="p">,</span> <span class="n">cmap</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="wave">
+<a class="viewcode-back" href="../../generated/tessellography.plot.wave.html#tessellography.plot.wave">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">wave</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">hk</span><span class="p">,</span> <span class="n">F</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">fract</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The density contributed by one reflection and its Friedel mate:</span>
+<span class="sd">    ``(2 / A) Re[F exp(-2 pi i h.x)]``, so that summing waves over unique</span>
+<span class="sd">    reflections (plus ``F(0,0) / A``) gives the map, as in :mod:`fourier`.</span>
+<span class="sd">    """</span>
+    <span class="n">cell</span> <span class="o">=</span> <span class="n">_as_cell</span><span class="p">(</span><span class="n">cell</span><span class="p">)</span>
+    <span class="n">phase</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">fract</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">hk</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mf">2.0</span> <span class="o">/</span> <span class="n">cell</span><span class="o">.</span><span class="n">area</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">F</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">phase</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="plot_wave">
+<a class="viewcode-back" href="../../generated/tessellography.plot.plot_wave.html#tessellography.plot.plot_wave">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_wave</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">hk</span><span class="p">,</span> <span class="n">F</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nx</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">ny</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">npoints</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+              <span class="n">cmap</span><span class="o">=</span><span class="s2">"cividis"</span><span class="p">,</span> <span class="n">arrow</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"w"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Filled contours of a single Fourier component (see :func:`wave`).</span>
+
+<span class="sd">    The colour scale is symmetric about zero and fixed by ``|F|``, so waves</span>
+<span class="sd">    of different strength can be compared. With ``arrow``, an arrow one</span>
+<span class="sd">    period ``d`` long is drawn along the scattering vector, starting on a crest.</span>
+<span class="sd">    """</span>
+    <span class="n">cell</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">_as_cell</span><span class="p">(</span><span class="n">cell</span><span class="p">),</span> <span class="n">_get_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">fract</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_fractional_block</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">npoints</span><span class="p">,</span> <span class="n">npoints</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">wave</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">hk</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">fract</span><span class="p">)</span>
+    <span class="n">vmax</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">F</span><span class="p">),</span> <span class="mf">1e-12</span><span class="p">)</span> <span class="o">/</span> <span class="n">cell</span><span class="o">.</span><span class="n">area</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">_contourf</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">fract</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">vmax</span><span class="p">,</span> <span class="n">vmax</span><span class="p">,</span> <span class="n">levels</span><span class="p">),</span> <span class="n">cmap</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">arrow</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">hk</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">cell</span><span class="o">.</span><span class="n">calculate_s</span><span class="p">(</span><span class="n">hk</span><span class="p">)</span>
+        <span class="n">dvec</span> <span class="o">=</span> <span class="n">s</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span> <span class="o">@</span> <span class="n">s</span><span class="p">)</span>
+        <span class="c1"># Crests are the lines h.x = phase / 2 pi + n; start on the one</span>
+        <span class="c1"># that puts the arrow's midpoint nearest the middle of the drawing</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">cell</span><span class="o">.</span><span class="n">orthogonalize</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">nx</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">ny</span><span class="p">)])</span> <span class="o">-</span> <span class="n">dvec</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">offset</span> <span class="o">=</span> <span class="n">start</span> <span class="o">@</span> <span class="n">s</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">F</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+        <span class="n">crest</span> <span class="o">=</span> <span class="n">start</span> <span class="o">-</span> <span class="n">dvec</span> <span class="o">*</span> <span class="p">(</span><span class="n">offset</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">offset</span><span class="p">))</span>
+        <span class="n">_arrow</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">crest</span><span class="p">,</span> <span class="n">crest</span> <span class="o">+</span> <span class="n">dvec</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<span class="c1"># --- reciprocal space -----------------------------------------------------</span>
+
+<div class="viewcode-block" id="plot_diffraction">
+<a class="viewcode-back" href="../../generated/tessellography.plot.plot_diffraction.html#tessellography.plot.plot_diffraction">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_diffraction</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"phase"</span><span class="p">,</span> <span class="n">anomalous</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">),</span>
+                     <span class="n">cmap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The diffraction pattern of a :class:`ComplexAsuData` as spots at the</span>
+<span class="sd">    scattering vectors, with area proportional to intensity.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    color : {"phase", "intensity"} or a colour</span>
+<span class="sd">        ``"phase"`` colours spots by phase in degrees on a cyclic map</span>
+<span class="sd">        (what an experiment cannot measure); ``"intensity"`` by ``|F|^2``.</span>
+<span class="sd">    anomalous : bool</span>
+<span class="sd">        Keep Friedel mates as given instead of generating them.</span>
+<span class="sd">    size : (float, float)</span>
+<span class="sd">        Smallest and largest spot area in points squared.</span>
+<span class="sd">    Remaining keyword arguments go to ``ax.scatter``.</span>
+<span class="sd">    """</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">_get_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">p1</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">expand_to_p1</span><span class="p">(</span><span class="n">friedel</span><span class="o">=</span><span class="ow">not</span> <span class="n">anomalous</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">p1</span><span class="o">.</span><span class="n">unit_cell</span><span class="o">.</span><span class="n">calculate_s</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">miller_array</span><span class="p">)</span>
+    <span class="n">intensity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">value_array</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">scaled</span> <span class="o">=</span> <span class="n">intensity</span> <span class="o">/</span> <span class="n">intensity</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">p1</span><span class="p">)</span> <span class="ow">and</span> <span class="n">intensity</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">intensity</span>
+    <span class="n">area</span> <span class="o">=</span> <span class="n">size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">size</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">size</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">scaled</span>
+    <span class="k">if</span> <span class="n">color</span> <span class="o">==</span> <span class="s2">"phase"</span><span class="p">:</span>
+        <span class="n">kwargs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">c</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">rad2deg</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">value_array</span><span class="p">)),</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span> <span class="ow">or</span> <span class="s2">"twilight"</span><span class="p">,</span>
+                      <span class="n">vmin</span><span class="o">=-</span><span class="mf">180.0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">180.0</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">color</span> <span class="o">==</span> <span class="s2">"intensity"</span><span class="p">:</span>
+        <span class="n">kwargs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">c</span><span class="o">=</span><span class="n">intensity</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span> <span class="ow">or</span> <span class="s2">"gray"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">kwargs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">s</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">s</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="n">area</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Kevin M. Dalton
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=d45e8c67"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

@@ -1,0 +1,6 @@
+﻿tessellography.FloatGrid
+========================
+
+.. currentmodule:: tessellography
+
+.. autoclass:: FloatGrid

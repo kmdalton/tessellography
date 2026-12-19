@@ -1,0 +1,6 @@
+﻿tessellography.plot.plot\_cell
+==============================
+
+.. currentmodule:: tessellography.plot
+
+.. autofunction:: plot_cell

@@ -1,0 +1,6 @@
+﻿tessellography.ReciprocalAsu
+============================
+
+.. currentmodule:: tessellography
+
+.. autoclass:: ReciprocalAsu

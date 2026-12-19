@@ -1,0 +1,6 @@
+﻿tessellography.Op
+=================
+
+.. currentmodule:: tessellography
+
+.. autoclass:: Op

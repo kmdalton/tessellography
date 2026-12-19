@@ -1,0 +1,6 @@
+﻿tessellography.Element
+======================
+
+.. currentmodule:: tessellography
+
+.. autoclass:: Element

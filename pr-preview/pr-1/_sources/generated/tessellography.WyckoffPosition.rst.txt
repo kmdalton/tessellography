@@ -1,0 +1,6 @@
+﻿tessellography.WyckoffPosition
+==============================
+
+.. currentmodule:: tessellography
+
+.. autoclass:: WyckoffPosition

@@ -1,0 +1,6 @@
+﻿tessellography.read\_structure
+==============================
+
+.. currentmodule:: tessellography
+
+.. autofunction:: read_structure

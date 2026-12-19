@@ -1,0 +1,6 @@
+﻿tessellography.ReciprocalComplexGrid
+====================================
+
+.. currentmodule:: tessellography
+
+.. autoclass:: ReciprocalComplexGrid

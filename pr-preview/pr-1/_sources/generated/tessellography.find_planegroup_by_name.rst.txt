@@ -1,0 +1,6 @@
+﻿tessellography.find\_planegroup\_by\_name
+=========================================
+
+.. currentmodule:: tessellography
+
+.. autofunction:: find_planegroup_by_name

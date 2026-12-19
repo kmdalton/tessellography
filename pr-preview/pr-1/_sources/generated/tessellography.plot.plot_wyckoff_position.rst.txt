@@ -1,0 +1,6 @@
+﻿tessellography.plot.plot\_wyckoff\_position
+===========================================
+
+.. currentmodule:: tessellography.plot
+
+.. autofunction:: plot_wyckoff_position

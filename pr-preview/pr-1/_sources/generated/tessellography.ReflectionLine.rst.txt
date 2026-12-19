@@ -1,0 +1,6 @@
+﻿tessellography.ReflectionLine
+=============================
+
+.. currentmodule:: tessellography
+
+.. autoclass:: ReflectionLine

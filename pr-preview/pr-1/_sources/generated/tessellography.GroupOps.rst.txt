@@ -1,0 +1,6 @@
+﻿tessellography.GroupOps
+=======================
+
+.. currentmodule:: tessellography
+
+.. autoclass:: GroupOps

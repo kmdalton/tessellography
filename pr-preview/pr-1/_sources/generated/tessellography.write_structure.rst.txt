@@ -1,0 +1,6 @@
+﻿tessellography.write\_structure
+===============================
+
+.. currentmodule:: tessellography
+
+.. autofunction:: write_structure

@@ -1,0 +1,6 @@
+﻿tessellography.plot.plot\_wave
+==============================
+
+.. currentmodule:: tessellography.plot
+
+.. autofunction:: plot_wave

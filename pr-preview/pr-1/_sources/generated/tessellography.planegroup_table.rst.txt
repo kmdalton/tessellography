@@ -1,0 +1,6 @@
+﻿tessellography.planegroup\_table
+================================
+
+.. currentmodule:: tessellography
+
+.. autofunction:: planegroup_table

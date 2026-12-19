@@ -1,0 +1,6 @@
+﻿tessellography.plot.plot\_structure
+===================================
+
+.. currentmodule:: tessellography.plot
+
+.. autofunction:: plot_structure

@@ -1,0 +1,6 @@
+﻿tessellography.plot.plot\_symmetry\_elements
+============================================
+
+.. currentmodule:: tessellography.plot
+
+.. autofunction:: plot_symmetry_elements

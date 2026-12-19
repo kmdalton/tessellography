@@ -1,0 +1,6 @@
+﻿tessellography.StructureFactorCalculator
+========================================
+
+.. currentmodule:: tessellography
+
+.. autoclass:: StructureFactorCalculator

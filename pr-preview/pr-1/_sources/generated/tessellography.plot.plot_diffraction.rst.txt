@@ -1,0 +1,6 @@
+﻿tessellography.plot.plot\_diffraction
+=====================================
+
+.. currentmodule:: tessellography.plot
+
+.. autofunction:: plot_diffraction

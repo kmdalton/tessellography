@@ -1,0 +1,6 @@
+﻿tessellography.Structure
+========================
+
+.. currentmodule:: tessellography
+
+.. autoclass:: Structure

@@ -1,0 +1,6 @@
+﻿tessellography.DensityCalculator
+================================
+
+.. currentmodule:: tessellography
+
+.. autoclass:: DensityCalculator
