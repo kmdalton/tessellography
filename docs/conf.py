@@ -25,6 +25,7 @@ HERE = os.path.dirname(__file__)
 EXAMPLES = os.path.join(HERE, "..", "examples")
 for src, dest in [("fft/2d_xtal.ipynb", "tutorials/2d_fft.ipynb"),
                   ("fft/serotonin.pdb", "tutorials/serotonin.pdb")]:
+    os.makedirs(os.path.dirname(os.path.join(HERE, dest)), exist_ok=True)
     shutil.copyfile(os.path.join(EXAMPLES, src), os.path.join(HERE, dest))
 
 nb_execution_mode = "force"      # always run notebooks, so the docs show current output
