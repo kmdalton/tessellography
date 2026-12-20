@@ -69,17 +69,36 @@ def test_waves_sum_to_map():
     assert np.allclose(total, m.array + F000.real / st.cell.area)
 
 
-@pytest.mark.parametrize("hk,F", [([1, 0], 1.0), ([2, -1], 3 * np.exp(2j)), ([0, 3], -1j)])
-def test_wave_arrow_spans_one_period_between_crests(ax, hk, F):
+@pytest.mark.parametrize("cells", [(0, 1), (0, 2)])
+@pytest.mark.parametrize("hk,F", [([1, 0], 1.0), ([1, 0], np.exp(2.5j)), ([0, 1], np.exp(-1j)),
+                                  ([1, 1], 1j), ([2, -1], 3 * np.exp(2j)), ([0, 3], -1j)])
+def test_wave_arrow_spans_one_period_between_crests(ax, hk, F, cells):
     cell = tg.UnitCell(11, 7, 75)
-    tgp.plot_wave(cell, hk, F, ax, nx=(0, 2), ny=(0, 2))
+    tgp.plot_wave(cell, hk, F, ax, nx=cells, ny=cells)
     arrow, = ax.patches
     start, end = arrow._posA_posB
     crest = 2 * abs(F) / cell.area
     for p in (start, end):
         assert np.isclose(tgp.wave(cell, hk, F, cell.fractionalize(p)), crest)
     assert np.isclose(np.linalg.norm(np.subtract(end, start)), cell.calculate_d(hk))
-    assert np.allclose(ax.dataLim.max, cell.orthogonalize([[2, 2], [2, 0]]).max(0))
+    # the whole arrow is in view, and so are the cells
+    (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+    for x, y in (start, end, *cell.orthogonalize([[c, d] for c in cells for d in cells])):
+        assert x0 <= x <= x1 and y0 <= y <= y1
+
+
+def test_wave_fills_the_view(ax):
+    cell = tg.UnitCell(11, 7, 75)
+    cs = tgp.plot_wave(cell, [2, 1], 1.0, ax)
+    for path in cs.get_paths():
+        if len(path.vertices):
+            v = path.vertices
+            assert v[:, 0].min() >= ax.get_xlim()[0] - 1e-9 and v[:, 1].max() <= ax.get_ylim()[1] + 1e-9
+    lo = np.array([ax.get_xlim()[0], ax.get_ylim()[0]])
+    hi = np.array([ax.get_xlim()[1], ax.get_ylim()[1]])
+    xy = np.concatenate([p.vertices for p in cs.get_paths() if len(p.vertices)])
+    assert np.allclose(xy.min(0), lo) and np.allclose(xy.max(0), hi)
+    assert len(ax.lines) == 4   # the cell outline
 
 
 @pytest.mark.parametrize("name", STANDARD_GROUPS)

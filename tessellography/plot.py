@@ -219,29 +219,63 @@ def wave(cell, hk, F=1.0, fract=None):
     return 2.0 / cell.area * np.real(F * np.exp(-1j * phase))
 
 
+def _place_arrow(dvec, phase, lo, hi):
+    """
+    Start of a crest-to-crest arrow ``dvec`` that lies inside the box
+    ``lo``-``hi``, as near the middle as possible; None if none fits.
+    Crests are the lines ``x . s = phase + n`` with ``s = dvec / |dvec|^2``.
+    """
+    s = dvec / (dvec @ dvec)
+    inset = 0.03 * (hi - lo).min()
+    a, b = lo + inset, hi - inset
+    g = np.stack(np.meshgrid(np.linspace(a[0], b[0], 31), np.linspace(a[1], b[1], 31)), -1).reshape(-1, 2)
+    offset = g @ s - phase
+    on_crest = g - np.outer(offset - np.round(offset), dvec)
+    starts = np.concatenate((on_crest, on_crest - dvec))
+    inside = np.all((starts >= a) & (starts <= b) & (starts + dvec >= a) & (starts + dvec <= b), axis=1)
+    if not inside.any():
+        return None
+    starts = starts[inside]
+    return starts[np.argmin(np.linalg.norm(starts + dvec / 2 - (lo + hi) / 2, axis=1))]
+
+
 def plot_wave(cell, hk, F=1.0, ax=None, nx=(0, 1), ny=(0, 1), npoints=60, levels=50,
-              cmap="cividis", arrow=True, color="w", **kwargs):
+              cmap="cividis", arrow=True, color="w", unit_cell=True, **kwargs):
     """
     Filled contours of a single Fourier component (see :func:`wave`).
 
-    The colour scale is symmetric about zero and fixed by ``|F|``, so waves
-    of different strength can be compared. With ``arrow``, an arrow one
-    period ``d`` long is drawn along the scattering vector, starting on a crest.
+    A plane wave has no edges, so it fills a rectangle around cells ``nx``
+    by ``ny``, which are outlined when ``unit_cell`` is set. The colour scale
+    is symmetric about zero and fixed by ``|F|``, so waves of different
+    strength can be compared. With ``arrow``, an arrow one period ``d`` long
+    is drawn along the scattering vector from one crest to the next; the view
+    is widened if needed so that the whole arrow fits.
     """
     cell, ax = _as_cell(cell), _get_ax(ax)
-    fract, _ = _fractional_block(nx, ny, npoints, npoints)
-    z = wave(cell, hk, F, fract)
-    vmax = 2.0 * max(abs(F), 1e-12) / cell.area
-    out = _contourf(ax, cell, fract, z, np.linspace(-vmax, vmax, levels), cmap, **kwargs)
+    corners = cell.orthogonalize([[nx[0], ny[0]], [nx[1], ny[0]], [nx[0], ny[1]], [nx[1], ny[1]]])
+    lo, hi = corners.min(0), corners.max(0)
+    pad = 0.05 * (hi - lo).max()
+    lo, hi = lo - pad, hi + pad
+    start = None
     if arrow and np.any(hk):
         s = cell.calculate_s(hk)
         dvec = s / (s @ s)
-        # Crests are the lines h.x = phase / 2 pi + n; start on the one
-        # that puts the arrow's midpoint nearest the middle of the drawing
-        start = cell.orthogonalize([np.mean(nx), np.mean(ny)]) - dvec / 2
-        offset = start @ s - np.angle(F) / (2 * np.pi)
-        crest = start - dvec * (offset - np.round(offset))
-        _arrow(ax, crest, crest + dvec, color)
+        phase = np.angle(F) / (2 * np.pi)
+        while (start := _place_arrow(dvec, phase, lo, hi)) is None:
+            step = 0.1 * np.linalg.norm(dvec)
+            lo, hi = lo - step, hi + step
+    # npoints per cell edge, at the same spacing over the whole rectangle
+    n = np.ceil(npoints * (hi - lo) / min(cell.a, cell.b)).astype(int) + 1
+    X, Y = np.meshgrid(np.linspace(lo[0], hi[0], n[0]), np.linspace(lo[1], hi[1], n[1]), indexing="ij")
+    z = wave(cell, hk, F, cell.fractionalize(np.stack((X, Y), -1)))
+    vmax = 2.0 * max(abs(F), 1e-12) / cell.area
+    out = ax.contourf(X, Y, z, levels=np.linspace(-vmax, vmax, levels), cmap=cmap, **kwargs)
+    ax.set_xlim(lo[0], hi[0])
+    ax.set_ylim(lo[1], hi[1])
+    if unit_cell:
+        plot_cell(cell, ax, nx=nx, ny=ny, color=color, axes=False)
+    if start is not None:
+        _arrow(ax, start, start + dvec, color)
     return out
 
 
